@@ -46,7 +46,7 @@ export function LoopVideo({ src, className = "", poster }: LoopVideoProps) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       onLoadedData={() => {
         setReady(true);
         if (inView) ref.current?.play().catch(() => {});

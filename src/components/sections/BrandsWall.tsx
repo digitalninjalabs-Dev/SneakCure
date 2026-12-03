@@ -99,6 +99,8 @@ export function BrandsWall() {
                   height={120}
                   className="pointer-events-none h-full max-h-16 w-auto max-w-[92%] object-contain object-center brightness-0 sm:max-h-20 md:max-h-24 lg:max-h-28"
                   sizes="(max-width: 640px) 40vw, (max-width: 1024px) 22vw, 16vw"
+                  loading="lazy"
+                  quality={55}
                 />
               </motion.li>
             ))}

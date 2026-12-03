@@ -117,22 +117,34 @@ function HeroWordCycle() {
 
 function HeroVideoBackground({ paused }: { paused: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const [loadVideo, setLoadVideo] = useState(false);
   const [ready, setReady] = useState(false);
 
+  // Defer the heavy hero MP4 so images can claim bandwidth first.
   useEffect(() => {
-    setMounted(true);
+    let idleId: number | undefined;
+    const start = () => setLoadVideo(true);
+    const timeoutId = window.setTimeout(start, 1600);
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(start, { timeout: 2200 });
+    }
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (idleId !== undefined && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+    };
   }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !mounted) return;
+    if (!video || !loadVideo) return;
     if (paused) {
       video.pause();
       return;
     }
     video.play().catch(() => {});
-  }, [mounted, paused, ready]);
+  }, [loadVideo, paused, ready]);
 
   return (
     <div className="absolute inset-0 bg-black">
@@ -145,14 +157,14 @@ function HeroVideoBackground({ paused }: { paused: boolean }) {
         decoding="async"
         aria-hidden
       />
-      {mounted && (
+      {loadVideo && (
         <video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           poster={HERO_POSTER}
           onLoadedData={() => setReady(true)}
           onCanPlay={() => setReady(true)}

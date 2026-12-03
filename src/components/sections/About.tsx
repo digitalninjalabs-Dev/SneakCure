@@ -205,7 +205,9 @@ function CraftFanGallery({ reduce }: { reduce: boolean }) {
                   fill
                   className="object-cover"
                   sizes="240px"
-                  loading="lazy"
+                  priority={i === 0}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
                 />
               ) : (
                 <div

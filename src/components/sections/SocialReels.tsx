@@ -43,7 +43,7 @@ function ReelVideo({ src, index }: { src: string; index: number }) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       onLoadedData={() => {
         if (inView) videoRef.current?.play().catch(() => {});
       }}

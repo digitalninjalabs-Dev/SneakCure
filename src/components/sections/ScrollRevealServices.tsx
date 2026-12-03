@@ -93,8 +93,9 @@ export function ScrollRevealServices() {
                       alt={service.title}
                       fill
                       className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      priority={i === 0}
+                      sizes="(max-width: 768px) 100vw, 42vw"
+                      priority={i < 2}
+                      loading={i < 2 ? "eager" : "lazy"}
                     />
                   </div>
                 </div>

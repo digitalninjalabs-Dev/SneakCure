@@ -548,7 +548,7 @@
     background-color: #ffffff;
     padding: 1.5rem;
     pointer-events: none;
-    animation: site-loader-dismiss 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    animation: site-loader-dismiss 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
   }
 
   @keyframes site-loader-dismiss {
@@ -595,7 +595,7 @@
     width: 92%;
     border-radius: 9999px;
     background: #000000;
-    animation: site-loader-progress 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: site-loader-progress 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes site-loader-progress {

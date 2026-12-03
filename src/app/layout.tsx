@@ -89,6 +89,8 @@ export default function RootLayout({
           as="image"
         />
         <link rel="preload" href="/video/sneakhero-poster.jpg" as="image" />
+        <link rel="preload" href="/services/service-01.jpg" as="image" />
+        <link rel="preload" href="/product/product-01.jpg" as="image" />
         <link
           href="https://api.fontshare.com/v2/css?f=clash-display@400,500,600,700&f=satoshi@400,500,700&display=swap"
           rel="stylesheet"
