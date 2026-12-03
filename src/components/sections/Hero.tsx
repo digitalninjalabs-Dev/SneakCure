@@ -152,7 +152,7 @@ function HeroVideoBackground({ paused }: { paused: boolean }) {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster={HERO_POSTER}
           onLoadedData={() => setReady(true)}
           onCanPlay={() => setReady(true)}

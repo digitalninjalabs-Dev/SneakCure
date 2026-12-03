@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { type ReactNode } from "react";
 import { useSiteReady } from "@/components/providers/SiteReadyProvider";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { TitleReveal } from "@/components/ui/TitleReveal";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { MOTION_EASE, MOTION_VIEWPORT } from "@/lib/motion-viewport";
@@ -196,13 +197,13 @@ export function ParallaxImage({
   speed?: number;
 }) {
   return (
-    <div className={`overflow-hidden ${className}`}>
-      <img
+    <div className={`relative overflow-hidden ${className}`}>
+      <SafeImage
         src={src}
         alt={alt}
-        className="h-full w-full object-cover"
-        loading="lazy"
-        suppressHydrationWarning
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="object-cover"
       />
     </div>
   );
@@ -227,14 +228,14 @@ export function CampaignScrollImage({
       whileInView={ready ? { opacity: 1 } : undefined}
       viewport={MOTION_VIEWPORT}
       transition={{ duration: 0.55, ease: CAMPAIGN_EASE }}
-      className={`overflow-hidden ${className}`}
+      className={`relative overflow-hidden ${className}`}
     >
-      <img
+      <SafeImage
         src={src}
         alt={alt}
-        loading="lazy"
-        className={`h-full w-full object-cover ${imgClassName}`}
-        suppressHydrationWarning
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className={`object-cover ${imgClassName}`}
       />
     </motion.div>
   );
@@ -254,13 +255,13 @@ export function CampaignGrayscaleImage({
   className?: string;
 }) {
   return (
-    <div className={`overflow-hidden ${className}`}>
-      <img
+    <div className={`relative overflow-hidden ${className}`}>
+      <SafeImage
         src={src}
         alt={alt}
-        loading="lazy"
-        className="h-full w-full object-cover grayscale-[0.35] transition-[filter] duration-700 hover:grayscale-0"
-        suppressHydrationWarning
+        fill
+        sizes="(max-width: 768px) 100vw, 70vw"
+        className="object-cover grayscale-[0.35] transition-[filter] duration-700 hover:grayscale-0"
       />
     </div>
   );

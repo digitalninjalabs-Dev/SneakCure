@@ -1,11 +1,12 @@
 "use client";
 
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { LoopVideo } from "@/components/services/LoopVideo";
 import { FadeIn } from "@/components/ui/scroll-reveal";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { serviceImage } from "@/lib/constants";
 
-const FIXING_VIDEO = "/video/fixing.mov";
+const FIXING_VIDEO = "/video/forming.mp4";
 
 const PARAGRAPHS = [
   "Every pair that enters Sneakcure is treated as a collectible — not a commodity. We document condition, map materials, and build a restoration protocol before a single brush touches the upper.",
@@ -66,19 +67,11 @@ export function HowItWorks() {
           className="relative min-h-[50vh] sm:min-h-[55vh] lg:min-h-[min(88vh,820px)]"
           delay={0.08}
         >
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
+          <LoopVideo
+            src={FIXING_VIDEO}
             poster={serviceImage(0)}
-            suppressHydrationWarning
-            aria-label="Sneakcure restoration process in the atelier"
-          >
-            <source src={FIXING_VIDEO} type="video/quicktime" />
-            <source src={FIXING_VIDEO} type="video/mp4" />
-          </video>
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         </FadeIn>
       </div>
     </section>

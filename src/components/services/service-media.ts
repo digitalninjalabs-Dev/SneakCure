@@ -2,7 +2,7 @@ import { PRODUCT_IMAGES, REEL_VIDEOS, SERVICE_IMAGES, productImage, serviceImage
 import { SERVICE_PAGES } from "@/lib/site-data";
 
 export const SERVICES_HERO_VIDEO = "/video/herovideo.mp4";
-export const SERVICES_CRAFT_VIDEO = "/video/fixing.mov";
+export const SERVICES_CRAFT_VIDEO = "/video/forming.mp4";
 
 export function serviceGallery(index: number): string[] {
   const base = SERVICE_PAGES[index]?.image ?? serviceImage(index);

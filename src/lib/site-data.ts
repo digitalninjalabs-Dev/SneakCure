@@ -97,7 +97,7 @@ export const CONTACT_FAQ_ITEMS = [
 
 export const SERVICE_CITIES = ["Delhi", "Lucknow", "Kanpur"] as const;
 
-export const FRANCHISE_HOME_IMAGE = "/franchise/atelier-neon-bg.png";
+export const FRANCHISE_HOME_IMAGE = "/franchise/atelier-neon-bg.jpg";
 
 export const FRANCHISE_TERRITORIES = [
   {

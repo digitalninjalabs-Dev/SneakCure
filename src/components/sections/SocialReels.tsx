@@ -8,6 +8,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 function ReelVideo({ src, index }: { src: string; index: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -16,12 +17,13 @@ function ReelVideo({ src, index }: { src: string; index: number }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
+          setShouldLoad(true);
           video.play().catch(() => {});
         } else {
           video.pause();
         }
       },
-      { rootMargin: "80px", threshold: 0.15 }
+      { rootMargin: "120px", threshold: 0.1 }
     );
 
     observer.observe(video);
@@ -32,11 +34,11 @@ function ReelVideo({ src, index }: { src: string; index: number }) {
     <video
       ref={videoRef}
       className="h-full w-full object-cover"
-      src={src}
+      src={shouldLoad ? src : undefined}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       suppressHydrationWarning
       aria-label={`Sneakcure reel ${index + 1}`}
     />
