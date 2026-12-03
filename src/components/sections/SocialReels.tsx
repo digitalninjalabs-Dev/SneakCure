@@ -8,7 +8,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 function ReelVideo({ src, index }: { src: string; index: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -16,29 +16,37 @@ function ReelVideo({ src, index }: { src: string; index: number }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setShouldLoad(true);
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        setInView(Boolean(entry?.isIntersecting));
       },
-      { rootMargin: "120px", threshold: 0.1 }
+      { rootMargin: "200px", threshold: 0.01 }
     );
 
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [inView]);
+
   return (
     <video
       ref={videoRef}
       className="h-full w-full object-cover"
-      src={shouldLoad ? src : undefined}
+      src={src}
       muted
       loop
       playsInline
-      preload="none"
+      preload="metadata"
+      onLoadedData={() => {
+        if (inView) videoRef.current?.play().catch(() => {});
+      }}
       suppressHydrationWarning
       aria-label={`Sneakcure reel ${index + 1}`}
     />
